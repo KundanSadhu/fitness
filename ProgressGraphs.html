@@ -1,0 +1,211 @@
+//Progress Graphs
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Graphs - Fitness App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Basic Reset and Variables */
+        :root {
+            --primary-color: #673ab7; /* Deep Purple */
+            --secondary-color: #9575cd; /* Lighter Purple */
+            --accent-color: #ff9800;   /* Orange */
+            --background-color: #f3e5f5; /* Very light purple */
+            --card-background: #ffffff;
+            --text-color: #333;
+            --light-text-color: #777;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 1.5rem;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+        }
+
+        /* Main Container */
+        .graphs-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Graph Card */
+        .graph-card {
+            background-color: var(--card-background);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .graph-card h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* Canvas container to make charts responsive */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 480px) {
+            body {
+                padding: 1rem;
+            }
+            .header {
+                padding: 0.8rem;
+                margin-bottom: 1rem;
+            }
+            .header h1 {
+                font-size: 1.2rem;
+            }
+            .graph-card {
+                padding: 1rem;
+            }
+            .graph-card h2 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>Progress Reports</h1>
+    </header>
+
+    <main class="graphs-container">
+
+        <section class="graph-card">
+            <h2>Weight Progress</h2>
+            <div class="chart-container">
+                <canvas id="weightChart"></canvas>
+            </div>
+        </section>
+
+        <section class="graph-card">
+            <h2>Workout Frequency</h2>
+            <div class="chart-container">
+                <canvas id="workoutChart"></canvas>
+            </div>
+        </section>
+        
+        <section class="graph-card">
+            <h2>Daily Calorie Intake</h2>
+            <div class="chart-container">
+                <canvas id="calorieChart"></canvas>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Data for the charts
+        const weightData = {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+            datasets: [{
+                label: 'Weight (lbs)',
+                data: [185, 182, 179, 175, 172, 170],
+                borderColor: var(--primary-color),
+                backgroundColor: var(--secondary-color),
+                tension: 0.4,
+                fill: false,
+            }]
+        };
+
+        const workoutData = {
+            labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+            datasets: [{
+                label: 'Workouts Completed',
+                data: [3, 4, 3, 5],
+                backgroundColor: var(--accent-color),
+                borderColor: var(--accent-color),
+                borderWidth: 1,
+            }]
+        };
+        
+        const calorieData = {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [{
+                label: 'Calories Consumed',
+                data: [2100, 2050, 2200, 2150, 2300, 2450, 2200],
+                borderColor: var(--primary-color),
+                backgroundColor: 'rgba(103, 58, 183, 0.4)',
+                fill: true,
+                tension: 0.2
+            }]
+        };
+
+        // Chart.js Configuration
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: false
+                }
+            }
+        };
+
+        // Create the charts
+        const weightCtx = document.getElementById('weightChart').getContext('2d');
+        const weightChart = new Chart(weightCtx, {
+            type: 'line',
+            data: weightData,
+            options: commonOptions
+        });
+
+        const workoutCtx = document.getElementById('workoutChart').getContext('2d');
+        const workoutChart = new Chart(workoutCtx, {
+            type: 'bar',
+            data: workoutData,
+            options: commonOptions
+        });
+        
+        const calorieCtx = document.getElementById('calorieChart').getContext('2d');
+        const calorieChart = new Chart(calorieCtx, {
+            type: 'line',
+            data: calorieData,
+            options: commonOptions
+        });
+    </script>
+</body>
+</html>

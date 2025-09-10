@@ -1,0 +1,322 @@
+//Workout Logging, 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout Log - Fitness App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Basic Reset and Variables */
+        :root {
+            --primary-color: #3f51b5;
+            --secondary-color: #5c6bc0;
+            --background-color: #e8eaf6;
+            --card-background: #ffffff;
+            --text-color: #333;
+            --light-text-color: #777;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 1.5rem;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+        }
+
+        /* Main Container */
+        .log-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Form Section */
+        .log-form-section {
+            background-color: var(--card-background);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Logged Workouts Section */
+        .logged-workouts-section {
+            background-color: var(--card-background);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .workout-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .workout-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.3s;
+        }
+
+        .workout-item:last-child {
+            border-bottom: none;
+        }
+
+        .workout-item:hover {
+            background-color: var(--background-color);
+        }
+
+        .workout-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-right: 1rem;
+        }
+
+        .workout-details {
+            flex-grow: 1;
+        }
+
+        .workout-details h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .workout-details p {
+            font-size: 0.9rem;
+            color: var(--light-text-color);
+        }
+
+        .workout-duration {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 480px) {
+            body {
+                padding: 1rem;
+            }
+            .header {
+                padding: 0.8rem;
+                margin-bottom: 1rem;
+            }
+            .header h1 {
+                font-size: 1.2rem;
+            }
+            .section-title {
+                font-size: 1.2rem;
+            }
+            .btn-submit {
+                padding: 0.8rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>Workout Log</h1>
+    </header>
+
+    <main class="log-container">
+        <section class="log-form-section">
+            <h2 class="section-title">Log a New Workout</h2>
+            <form id="workout-form">
+                <div class="form-group">
+                    <label for="workout-type">Workout Type</label>
+                    <select id="workout-type" name="workout-type" required>
+                        <option value="">Select an option</option>
+                        <option value="Cardio">Cardio</option>
+                        <option value="Strength Training">Strength Training</option>
+                        <option value="Yoga">Yoga</option>
+                        <option value="Flexibility">Flexibility</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="duration">Duration (in minutes)</label>
+                    <input type="number" id="duration" name="duration" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="calories">Calories Burned (approx.)</label>
+                    <input type="number" id="calories" name="calories" min="0">
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" name="notes" rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Add Workout</button>
+            </form>
+        </section>
+
+        <section class="logged-workouts-section">
+            <h2 class="section-title">My Workouts</h2>
+            <ul id="workout-list" class="workout-list">
+                <li class="workout-item">
+                    <i class="fa-solid fa-person-running workout-icon"></i>
+                    <div class="workout-details">
+                        <h4>Morning Run</h4>
+                        <p>30 minutes | 250 kcal</p>
+                    </div>
+                    <span class="workout-duration">Today</span>
+                </li>
+                 <li class="workout-item">
+                    <i class="fa-solid fa-dumbbell workout-icon"></i>
+                    <div class="workout-details">
+                        <h4>Leg Day</h4>
+                        <p>45 minutes | 350 kcal</p>
+                    </div>
+                    <span class="workout-duration">Yesterday</span>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('workout-form');
+            const workoutList = document.getElementById('workout-list');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const workoutType = document.getElementById('workout-type').value;
+                const duration = document.getElementById('duration').value;
+                const calories = document.getElementById('calories').value || 'N/A';
+                const notes = document.getElementById('notes').value;
+
+                // Create a new list item for the workout
+                const newWorkoutItem = document.createElement('li');
+                newWorkoutItem.className = 'workout-item';
+
+                // Choose icon based on workout type
+                let iconClass;
+                switch(workoutType) {
+                    case 'Cardio':
+                        iconClass = 'fa-solid fa-person-running';
+                        break;
+                    case 'Strength Training':
+                        iconClass = 'fa-solid fa-dumbbell';
+                        break;
+                    case 'Yoga':
+                        iconClass = 'fa-solid fa-om';
+                        break;
+                    case 'Flexibility':
+                        iconClass = 'fa-solid fa-person-praying';
+                        break;
+                    default:
+                        iconClass = 'fa-solid fa-circle-notch';
+                }
+
+                newWorkoutItem.innerHTML = `
+                    <i class="${iconClass} workout-icon"></i>
+                    <div class="workout-details">
+                        <h4>${workoutType}</h4>
+                        <p>${duration} minutes | ${calories} kcal</p>
+                    </div>
+                    <span class="workout-duration">Just Now</span>
+                `;
+
+                // Add the new item to the top of the list
+                workoutList.prepend(newWorkoutItem);
+
+                // Reset the form
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>

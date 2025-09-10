@@ -1,0 +1,256 @@
+//Diet Chart, 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Diet Plan - Fitness App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Basic Reset and Variables */
+        :root {
+            --primary-color: #fbc02d;
+            --secondary-color: #ffeb3b;
+            --background-color: #fffde7;
+            --card-background: #ffffff;
+            --text-color: #333;
+            --light-text-color: #777;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 1.5rem;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: #4a4a4a;
+            border-radius: var(--border-radius);
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Main Container */
+        .diet-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Nutritional Summary */
+        .nutritional-summary {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background-color: var(--card-background);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .summary-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1 1 20%;
+        }
+
+        .summary-item .value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .summary-item .label {
+            font-size: 0.8rem;
+            color: var(--light-text-color);
+        }
+
+        /* Meal Plan Section */
+        .meal-plan-section {
+            background-color: var(--card-background);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+            text-align: center;
+        }
+        
+        .meal-list {
+            list-style: none;
+        }
+
+        .meal-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background-color: #f9f9f9;
+            border-left: 5px solid var(--primary-color);
+            border-radius: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .meal-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .meal-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-right: 1rem;
+        }
+
+        .meal-details {
+            flex-grow: 1;
+        }
+
+        .meal-details h4 {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--text-color);
+            margin-bottom: 0.25rem;
+        }
+
+        .meal-details p {
+            font-size: 0.9rem;
+            color: var(--light-text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .meal-info {
+            font-size: 0.8rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 480px) {
+            body {
+                padding: 1rem;
+            }
+            .header {
+                padding: 0.8rem;
+                margin-bottom: 1rem;
+            }
+            .header h1 {
+                font-size: 1.2rem;
+            }
+            .nutritional-summary {
+                flex-direction: row;
+                justify-content: space-around;
+            }
+            .summary-item {
+                flex: 1 1 40%;
+            }
+            .summary-item .value {
+                font-size: 1.2rem;
+            }
+            .summary-item .label {
+                text-align: center;
+            }
+            .section-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>My Daily Diet</h1>
+    </header>
+
+    <main class="diet-container">
+        <section class="nutritional-summary">
+            <div class="summary-item">
+                <span class="value">2,000</span>
+                <span class="label">Calories</span>
+            </div>
+            <div class="summary-item">
+                <span class="value">150g</span>
+                <span class="label">Protein</span>
+            </div>
+            <div class="summary-item">
+                <span class="value">200g</span>
+                <span class="label">Carbs</span>
+            </div>
+            <div class="summary-item">
+                <span class="value">60g</span>
+                <span class="label">Fats</span>
+            </div>
+        </section>
+
+        <section class="meal-plan-section">
+            <h2 class="section-title">Today's Meal Plan</h2>
+            <ul class="meal-list">
+                <li class="meal-item">
+                    <i class="fa-solid fa-mug-saucer meal-icon"></i>
+                    <div class="meal-details">
+                        <h4>Breakfast</h4>
+                        <p>Oatmeal with berries and almonds</p>
+                        <span class="meal-info">450 kcal | 15g Protein</span>
+                    </div>
+                </li>
+
+                <li class="meal-item">
+                    <i class="fa-solid fa-bowl-food meal-icon"></i>
+                    <div class="meal-details">
+                        <h4>Lunch</h4>
+                        <p>Grilled chicken salad with quinoa</p>
+                        <span class="meal-info">600 kcal | 40g Protein</span>
+                    </div>
+                </li>
+
+                <li class="meal-item">
+                    <i class="fa-solid fa-utensils meal-icon"></i>
+                    <div class="meal-details">
+                        <h4>Dinner</h4>
+                        <p>Baked salmon with roasted vegetables</p>
+                        <span class="meal-info">550 kcal | 45g Protein</span>
+                    </div>
+                </li>
+                
+                <li class="meal-item">
+                    <i class="fa-solid fa-apple-whole meal-icon"></i>
+                    <div class="meal-details">
+                        <h4>Snack</h4>
+                        <p>Greek yogurt and an apple</p>
+                        <span class="meal-info">200 kcal | 15g Protein</span>
+                    </div>
+                </li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>
